@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Great Christmas Meltdown</title>
+  <meta name="description" content="A four-team winter strategy game. Keep your snowman alive until the last night." />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="landing">
+  <div class="lights lights--page" aria-hidden="true"></div>
+
+  <nav class="landing-nav">
+    <a class="app-brand" href="/">
+      <span class="brand-flake">❄</span>
+      <span>Christmas Meltdown</span>
+    </a>
+    <div class="nav-links">
+      <a class="btn btn-ghost btn-sm" href="/host.html">Host console</a>
+    </div>
+  </nav>
+
+  <main class="landing-hero">
+    <div class="eyebrow">Four teams · One winter · Zero mercy</div>
+    <h1 class="hero-title">
+      The Great
+      <span class="line-2">Christmas</span>
+      <span class="line-3">Meltdown</span>
+    </h1>
+    <p class="hero-sub">A slow-burning strategy game of snow, energy and very cold revenge.</p>
+
+    <section class="intro-card" aria-label="Game introduction">
+      <p>Four teams. Four snowmen. One winter survival competition.</p>
+      <p>
+        Your mission is to keep your snowman alive until the end. Every night, choose your
+        actions carefully. Collect snow, conserve energy, build shelters, cooperate with other
+        teams, or sabotage your opponents.
+      </p>
+      <p class="warning">But beware: unpredictable weather can change everything.</p>
+      <p class="final">The last snowman standing wins!</p>
+    </section>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary play-btn" href="/teams.html">Play game</a>
+      <a class="btn btn-ghost" href="/host.html">Run a game</a>
+    </div>
+    <p class="hero-note">Best played with four teams on separate devices · Your host opens the nights.</p>
+  </main>
+
+  <div class="landing-scene" id="landingScene" aria-hidden="true"></div>
+
+  <footer class="landing-footer">
+    <p>A classroom-friendly multiplayer strategy game · <a href="/host.html">Host / administrator</a></p>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script>
+    App.initSnowfall(46);
+    const scene = document.getElementById('landingScene');
+    const teams = [
+      { color: '#e2544a', accent: '#ffb3a7' },
+      { color: '#2f8f5b', accent: '#9fe3b8' },
+      { color: '#3d82c4', accent: '#a9d7ff' },
+      { color: '#8a5bb8', accent: '#d9c2f5' }
+    ];
+    const decorations = ['hat', 'scarf', 'carrot', 'sticks', 'buttons'];
+    teams.forEach((team) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'scene-snowman';
+      wrap.innerHTML = App.snowmanSVG({
+        decorations,
+        scarfColor: team.color,
+        accent: team.accent
+      });
+      scene.appendChild(wrap);
+    });
+  </script>
+</body>
+</html>

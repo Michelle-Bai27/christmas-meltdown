@@ -1,0 +1,32 @@
+{
+  "name": "the-great-christmas-meltdown",
+  "version": "1.0.0",
+  "description": "A browser-based four-team Christmas strategy game with a real backend, Postgres/SQLite persistence and real-time shared state.",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "start:prod": "NODE_ENV=production node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server/index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test",
+    "share": "npx --yes cloudflared tunnel --url http://localhost:${PORT:-3000}"
+  },
+  "keywords": [
+    "game",
+    "multiplayer",
+    "christmas",
+    "strategy",
+    "socket.io",
+    "sqlite"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^4.22.3",
+    "pg": "^8.23.1",
+    "socket.io": "^4.8.4"
+  }
+}

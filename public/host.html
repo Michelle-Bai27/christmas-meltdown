@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071d2a" />
+  <title>Host Console · The Great Christmas Meltdown</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="host-page">
+  <div class="lights lights--page" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="app-header">
+      <a class="app-brand" href="/">
+        <span class="brand-flake">❄</span>
+        <span>The Great Christmas Meltdown</span>
+      </a>
+      <div class="app-meta">
+        <span class="pill" id="hostPhasePill">Host console</span>
+        <a class="btn btn-ghost btn-sm" href="/">Home</a>
+        <button class="btn btn-ghost btn-sm" id="logoutHost" hidden>Sign out</button>
+      </div>
+    </header>
+
+    <section class="host-login-wrap" id="loginWrap">
+      <div class="panel host-login">
+        <div class="host-lock" aria-hidden="true">🔐</div>
+        <h1>Host Console</h1>
+        <p>
+          Sign in to run the game: start nights, see who has submitted, reveal the weather and
+          resolve each night. Secret orders and energy stay hidden from you.
+        </p>
+        <form id="loginForm">
+          <div class="field">
+            <label for="hostPassword">Host password</label>
+            <input
+              class="input"
+              id="hostPassword"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Enter host password"
+              required
+            />
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Enter host console</button>
+        </form>
+        <p class="tiny muted" style="margin-top: 14px">
+          The host password is configured by the server operator with the
+          <code>HOST_PASSWORD</code> environment variable.
+        </p>
+      </div>
+    </section>
+
+    <section class="host-shell" id="hostShell">
+      <div class="host-hero">
+        <div>
+          <h1>Host Console</h1>
+          <p>One host device. Four team devices. All snow totals stay in sync.</p>
+        </div>
+        <div class="app-meta">
+          <span class="pill pill--live" id="hostRoundPill">Loading…</span>
+          <span class="pill" id="hostPendingPill">—</span>
+        </div>
+      </div>
+
+      <div class="host-grid">
+        <div class="host-column">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Night control</h2>
+              <span class="hint">Host only</span>
+            </div>
+            <div class="phase-summary" id="hostPhaseSummary"></div>
+            <div class="host-status-line" id="hostStatusLine">Loading game state…</div>
+            <div class="control-grid">
+              <button class="btn btn-primary" id="btnStart">Start game</button>
+              <button class="btn btn-ghost" id="btnOpen">Reopen orders</button>
+              <button class="btn btn-ghost" id="btnClose">Close orders</button>
+              <button class="btn btn-gold" id="btnResolve">Resolve night</button>
+              <button class="btn btn-success" id="btnNext">Next night</button>
+              <button class="btn btn-danger" id="btnEnd">End game</button>
+              <button class="btn btn-ghost" id="btnReset">Reset resources</button>
+              <button class="btn btn-ghost" id="btnNew">New game</button>
+            </div>
+            <p class="host-note" id="hostMessage"></p>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Orders &amp; teams</h2>
+              <span class="hint" id="submissionSummary">—</span>
+            </div>
+            <div class="team-status-list" id="teamStatusList"></div>
+            <p class="host-note">
+              You can see who has submitted — never their secret choices or energy. An unclaimed
+              team passes automatically, but a claimed team must submit before you can resolve.
+            </p>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Public event log</h2>
+              <span class="hint">Visible to everyone</span>
+            </div>
+            <div class="event-feed" id="hostEventFeed" style="max-height: 330px"></div>
+          </section>
+        </div>
+
+        <div class="host-column">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Share this game</h2>
+              <span class="hint">Same network</span>
+            </div>
+            <div class="share-list" id="shareList">
+              <div class="tiny muted">Loading network addresses…</div>
+            </div>
+            <p class="share-note">
+              Team devices on the same Wi-Fi/LAN open one of these addresses. For devices outside
+              this network, run <code>npm run share</code> in a second terminal and share the
+              printed HTTPS link.
+            </p>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Public scoreboard</h2>
+              <span class="hint" id="hostAliveCount">—</span>
+            </div>
+            <div class="scoreboard-list" id="hostScoreboard"></div>
+            <div class="score-footer">Snow is public. Energy and orders are private.</div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Revealed weather</h2>
+              <span class="hint">After resolution only</span>
+            </div>
+            <div class="host-weather" id="hostWeather">
+              <span class="weather-icon">🌫️</span>
+              <div>
+                <strong>Not revealed yet</strong>
+                <span>No night has been resolved in this game.</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Assignments</h2>
+              <span class="hint" id="sessionCount">—</span>
+            </div>
+            <div class="session-assign">
+              <div class="session-assign-row">
+                <select class="select" id="sessionSelect" aria-label="Player session"></select>
+                <select class="select" id="assignTeamSelect" aria-label="Team"></select>
+                <button class="btn btn-ghost btn-sm" id="btnAssign">Assign</button>
+              </div>
+              <p class="tiny muted" style="margin: 0">
+                Player sessions are browser sessions. Assigning a session to a team releases it
+                from any previous team. Use Release on a team to free it.
+              </p>
+            </div>
+            <div class="session-list" id="sessionList"></div>
+          </section>
+
+          <section class="panel danger-zone">
+            <div class="panel-head">
+              <h2>Manual finish</h2>
+              <span class="hint">Use with care</span>
+            </div>
+            <div class="session-assign">
+              <div class="session-assign-row">
+                <select class="select" id="endWinnerSelect" aria-label="Declared winner"></select>
+                <button class="btn btn-danger btn-sm" id="btnEndDeclared">End &amp; declare</button>
+              </div>
+              <p class="tiny muted" style="margin: 0">
+                Ends the game immediately and shows the victory screen. Choose a team to declare a
+                winner, or “Draw”.
+              </p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/host.js"></script>
+</body>
+</html>

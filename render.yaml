@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: christmas-meltdown
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      # Same major version used for local development. The app needs >=22.5
+      # because it uses Node's built-in SQLite for zero-config local play.
+      - key: NODE_VERSION
+        value: 24
+      - key: NODE_ENV
+        value: production
+      # Paste the Neon connection string when Render asks for this value.
+      - key: DATABASE_URL
+        sync: false
+      # Pick a classroom host password; it also protects /host.html.
+      - key: HOST_PASSWORD
+        sync: false

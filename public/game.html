@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071d2a" />
+  <title>Your Snowman · The Great Christmas Meltdown</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="game-page">
+  <div class="lights lights--page" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="app-header">
+      <a class="app-brand" href="/">
+        <span class="brand-flake">❄</span>
+        <span>The Great Christmas Meltdown</span>
+      </a>
+      <div class="app-meta">
+        <span class="pill pill--live" id="phasePill">Connecting…</span>
+        <button class="btn btn-ghost btn-sm" id="showReveal" type="button" hidden>Night results</button>
+        <span class="pill team-pill" id="teamPill">Team</span>
+      </div>
+    </header>
+
+    <main class="game-layout">
+      <section class="stage-column">
+        <div class="resource-bar">
+          <div class="resource-card resource-snow">
+            <div class="resource-icon" aria-hidden="true">❄️</div>
+            <div class="resource-text">
+              <span class="resource-label">Snow</span>
+              <span class="resource-value"><span id="snowValue">—</span><small> / 50</small></span>
+            </div>
+          </div>
+          <div class="resource-card resource-energy">
+            <div class="resource-text">
+              <span class="resource-label">Energy</span>
+              <span class="resource-value"><span id="energyValue">—</span><small> / 50</small></span>
+            </div>
+            <div class="resource-icon" aria-hidden="true">⚡</div>
+          </div>
+        </div>
+
+        <div class="game-note-banner" id="nightBanner" hidden></div>
+
+        <section class="panel snowman-card">
+          <div class="snowman-stage">
+            <div class="snowman-view" id="snowmanView"></div>
+          </div>
+          <div class="melt-row">
+            <span class="melt-status status-stable" id="meltStatus">Stable</span>
+          </div>
+          <div class="protection-chips" id="protectionChips"></div>
+          <details class="decorate-panel">
+            <summary>Decorate your snowman · cosmetic only</summary>
+            <p class="decorate-note">
+              Click an accessory to add a copy. Drag placed items anywhere on the snowman.
+              Double-click an item to remove it.
+            </p>
+            <div class="decorate-chips" id="decorateChips"></div>
+          </details>
+        </section>
+
+        <section class="panel action-panel">
+          <div class="panel-head">
+            <h2>Night actions</h2>
+            <span class="hint" id="actionsRemaining">—</span>
+          </div>
+          <div class="action-grid" id="actionGrid"></div>
+          <div class="cooperation-block" id="cooperationBlock"></div>
+          <div class="submit-bar">
+            <div class="projection" id="projection">Choose up to two different actions.</div>
+            <button class="btn btn-primary" id="submitActions" disabled>Lock in actions</button>
+          </div>
+          <div class="submitted-note" id="submittedNote"></div>
+        </section>
+      </section>
+
+      <aside class="sidebar">
+        <section class="panel">
+          <div class="panel-head">
+            <h3>Your notifications</h3>
+            <span class="hint" id="notificationCount"></span>
+          </div>
+          <div id="notificationsList"></div>
+          <div id="privateNotes"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h3>Public scoreboard</h3>
+            <span class="hint">Snow is public</span>
+          </div>
+          <div class="scoreboard-list" id="scoreboardList"></div>
+          <div class="score-footer">Energy, structures and orders stay private.</div>
+        </section>
+
+        <section class="panel" id="sheltersPanel" hidden>
+          <div class="panel-head">
+            <h3>Shared shelters</h3>
+            <span class="hint">Cooperation</span>
+          </div>
+          <div class="shelter-list" id="sheltersList"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h3>Public events</h3>
+            <span class="hint">Night log</span>
+          </div>
+          <div class="event-feed" id="eventFeed"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div class="reveal-overlay" id="revealOverlay" hidden>
+    <div class="reveal-card" role="dialog" aria-modal="true" aria-labelledby="revealTitle">
+      <div class="reveal-weather" id="revealWeather"></div>
+      <h2 id="revealTitle">Night results</h2>
+      <div class="reveal-resources" id="revealResources"></div>
+      <div class="reveal-sections" id="revealSections"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="dismissReveal">Back to the board</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="victory-overlay" id="victoryOverlay">
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+    <div class="victory-card">
+      <div class="victory-kicker" id="victoryKicker">The last snowman standing</div>
+      <h1 id="victoryTitle">Victory</h1>
+      <div class="winner-name" id="victoryTeam">—</div>
+      <div class="winner-snowman" id="victorySnowman"></div>
+      <p id="victoryMessage"></p>
+      <div class="modal-actions">
+        <button class="btn btn-gold" id="dismissVictory">View final scoreboard</button>
+        <a class="btn btn-ghost" href="/teams.html">Team selection</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/game.js"></script>
+</body>
+</html>

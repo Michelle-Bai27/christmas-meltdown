@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choose Your Team · The Great Christmas Meltdown</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="teams-page">
+  <div class="lights lights--page" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="app-header">
+      <a class="app-brand" href="/">
+        <span class="brand-flake">❄</span>
+        <span>The Great Christmas Meltdown</span>
+      </a>
+      <div class="app-meta">
+        <span class="pill" id="phasePill">Loading…</span>
+        <a class="btn btn-ghost btn-sm" href="/">Home</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="teams-heading">
+        <div class="eyebrow">Choose your snowman</div>
+        <h1>Claim Your Team</h1>
+        <p>
+          Each browser session can control one team. If a team is already taken, ask the host to
+          release it. Choose carefully — your snowman is counting on you.
+        </p>
+      </div>
+
+      <div id="claimBanner" class="claim-banner" hidden></div>
+
+      <div class="team-grid" id="teamGrid" aria-live="polite">
+        <div class="panel" style="padding: 30px; grid-column: 1 / -1; text-align: center;">
+          Loading teams…
+        </div>
+      </div>
+
+      <div class="teams-footer">
+        <a class="btn btn-ghost" href="/">← Return to landing page</a>
+        <a class="btn btn-ghost" href="/host.html">Host / administrator</a>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/teams.js"></script>
+</body>
+</html>
